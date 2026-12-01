@@ -49,6 +49,22 @@
     }
   });
 
+  /* ---------- Active nav link ---------- */
+  const navLinks = $$("a", mainNav);
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sections.forEach((s) => navObserver.observe(s));
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const revealEls = $$(".reveal");
   if ("IntersectionObserver" in window) {
@@ -93,15 +109,18 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         if (entry.target.classList.contains("progress-track")) animateProgress(entry.target);
-        if (entry.target.classList.contains("stat-number")) animateCount(entry.target);
+        if (entry.target.classList.contains("stat-number") || entry.target.hasAttribute("data-count")) {
+          // counters may be inside hero metrics too
+          if (entry.target.hasAttribute("data-count")) animateCount(entry.target);
+        }
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.5 });
     $$(".progress-track").forEach((el) => animationObserver.observe(el));
-    $$(".stat-number").forEach((el) => animationObserver.observe(el));
+    $$("[data-count]").forEach((el) => animationObserver.observe(el));
   } else {
     $$(".progress-track").forEach(animateProgress);
-    $$(".stat-number").forEach(animateCount);
+    $$("[data-count]").forEach(animateCount);
   }
 
   /* ---------- Testimonial carousel ---------- */
@@ -118,11 +137,9 @@
     function visibleCards() {
       return window.innerWidth <= 960 ? 1 : 2;
     }
-
     function maxIndex() {
       return Math.max(0, cards.length - visibleCards());
     }
-
     function buildDots() {
       dotsWrap.innerHTML = "";
       for (let i = 0; i <= maxIndex(); i++) {
@@ -132,7 +149,6 @@
       }
       update();
     }
-
     function update() {
       index = Math.min(index, maxIndex());
       const gap = parseFloat(getComputedStyle(track).gap) || 0;
@@ -141,12 +157,10 @@
       cards.forEach((card, i) => card.classList.toggle("is-active", i >= index && i < index + visibleCards()));
       $$("i", dotsWrap).forEach((dot, i) => dot.classList.toggle("active", i === index));
     }
-
     function goTo(i) {
       index = (i + maxIndex() + 1) % (maxIndex() + 1);
       update();
     }
-
     function startAuto() {
       stopAuto();
       autoTimer = setInterval(() => goTo(index + 1), 5000);
@@ -172,5 +186,31 @@
     startAuto();
   }
 
+  /* ---------- Contact form ---------- */
+  const form = $("#contactForm");
+  const formMessage = $("#formMessage");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
 
+      formMessage.classList.remove("show", "error");
+      if (!name || !email || !message) {
+        formMessage.textContent = "Please fill in name, email, and message.";
+        formMessage.classList.add("show", "error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formMessage.textContent = "Please enter a valid email address.";
+        formMessage.classList.add("show", "error");
+        return;
+      }
+      formMessage.textContent = "Thanks! We'll get back to you within 24 hours.";
+      formMessage.classList.add("show");
+      form.reset();
+    });
+  }
 })();
