@@ -7,7 +7,8 @@ A dependency-free static recreation of the Klobyte Labs homepage, built with pla
 ```
 index.html          All page sections and content
 css/styles.css      Layout, colors, typography, responsive rules
-js/main.js          Mobile menu, scroll reveals, counters, progress bars, testimonial carousel
+js/main.js          Header/scroll progress, mobile menu, scroll reveals, counters, card spotlight,
+                    hero tilt, testimonial carousel (buttons, dots, swipe), animated FAQ accordion
 assets/img/         Images downloaded from the original website
 ```
 
@@ -22,6 +23,12 @@ python -m http.server 8000
 Then visit `http://localhost:8000`.
 
 ## Notes
+
+- Page sections: hero (with dashboard mock-up and tech marquee), services, stats, featured projects, process, why us, testimonials, FAQ, contact CTA, footer.
+- The project visuals and the hero dashboard are built in HTML/CSS/SVG, so they stay sharp on every screen and use only the brand colours.
+- **The testimonials are placeholders** ("Client Name, Company"). Replace them with real, approved client quotes before publishing.
+- Social links in the footer point to `#`; replace them with the real profile URLs.
+- All animations respect the visitor's "reduce motion" setting.
 
 - Images are copied from klobytelabs.com so the site works without a WordPress backend.
 - Fonts load from Google Fonts; the layout falls back to system fonts if offline.

@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Klobyte Labs — Software Development &amp; AI/ML Solutions</title>
-  <meta name="description" content="Klobyte Labs designs and builds custom software, web applications, and AI/ML solutions that help businesses move faster and work smarter." />
+  <meta name="description" content="Klobyte Labs designs and builds custom software, web and mobile applications, and AI/ML solutions that help businesses move faster and work smarter." />
+  <meta name="theme-color" content="#00167a" />
   <meta property="og:title" content="Klobyte Labs — Software Development & AI/ML Solutions" />
   <meta property="og:description" content="Custom software, web apps, and AI/ML solutions built with care." />
   <meta property="og:type" content="website" />
@@ -13,30 +14,35 @@
   <link rel="apple-touch-icon" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ========== HEADER ========== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Klobyte Labs home">
-        <img src="assets/img/logo-transparent.png" alt="Klobyte Labs" />
+        <img src="assets/img/logo-transparent.png" alt="Klobyte Labs" width="1160" height="290" />
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#home">Home</a>
         <a href="#services">Services</a>
-        <a href="#process">Process</a>
         <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
         <a href="#faq">FAQ</a>
+        <a class="btn btn-orange nav-cta" href="#contact">Start a Project</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-orange btn-small" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-orange btn-small" href="#contact">Start a Project
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
@@ -47,93 +53,248 @@
   <main id="main">
     <!-- ========== HERO ========== -->
     <section class="hero" id="home">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <span class="badge"><span class="badge-dot"></span>Software Development &amp; AI/ML Solutions</span>
-          <h1>Build Software That <span>Actually Works</span> For Your Business</h1>
-          <p class="hero-text">From custom web applications to AI-powered products, Klobyte Labs designs and builds software that helps businesses move faster, work smarter, and scale with confidence.</p>
-          <div class="hero-actions">
-            <a class="btn btn-orange" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="#work">View Our Work <span aria-hidden="true">→</span></a>
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="hero-grid-lines"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge reveal"><span class="badge-dot"></span>Software Development &amp; AI/ML Solutions</span>
+          <h1 class="reveal" data-delay="80">We build software that <span class="text-gradient">moves your business forward</span></h1>
+          <p class="hero-text reveal" data-delay="160">From custom web platforms to AI-powered products, Klobyte Labs designs, engineers and ships software that helps teams move faster, work smarter and scale with confidence.</p>
+          <div class="hero-actions reveal" data-delay="240">
+            <a class="btn btn-orange btn-lg" href="#contact">Start a Project
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-glass btn-lg" href="#work">View Our Work
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
-          <div class="hero-metrics">
-            <div><strong data-count="15">15</strong><span>Projects Delivered</span></div>
-            <div><strong data-count="50">50</strong><span>Happy Clients</span></div>
-            <div><strong data-count="6">6</strong><span>Years Experience</span></div>
-          </div>
+          <dl class="hero-metrics reveal" data-delay="320">
+            <div><dt>Projects delivered</dt><dd><span data-count="15">15</span>+</dd></div>
+            <div><dt>Happy clients</dt><dd><span data-count="50">50</span>+</dd></div>
+            <div><dt>Years experience</dt><dd><span data-count="6">6</span>+</dd></div>
+          </dl>
         </div>
 
-        <div class="hero-visual reveal" data-delay="150">
-          <div class="code-window">
-            <div class="window-bar">
+        <div class="hero-visual reveal" data-delay="200" aria-hidden="true">
+          <div class="mock-window tilt">
+            <div class="mock-bar">
               <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
-              <span class="window-title">klobyte-labs / app.tsx</span>
+              <span class="mock-url">app.klobytelabs.com/dashboard</span>
             </div>
-            <pre class="code-body"><code><span class="kw">const</span> <span class="fn">buildProduct</span> = <span class="kw">async</span> () =&gt; {
-  <span class="kw">const</span> design = <span class="kw">await</span> <span class="fn">research</span>(users);
-  <span class="kw">const</span> app = <span class="fn">develop</span>(design, { ai: <span class="kw">true</span> });
-  <span class="kw">return</span> <span class="fn">ship</span>(app, { fast: <span class="kw">true</span> });
-};
+            <div class="mock-body">
+              <aside class="mock-side">
+                <span class="side-logo"></span>
+                <span class="side-item active"></span>
+                <span class="side-item"></span>
+                <span class="side-item"></span>
+                <span class="side-item"></span>
+              </aside>
+              <div class="mock-main">
+                <div class="mock-kpis">
+                  <div class="kpi"><small>Revenue</small><strong>$84.2k</strong><em class="up">+12.4%</em></div>
+                  <div class="kpi"><small>Active users</small><strong>12,480</strong><em class="up">+8.1%</em></div>
+                  <div class="kpi kpi-accent"><small>Uptime</small><strong>99.98%</strong><em>30 days</em></div>
+                </div>
+                <div class="mock-chart">
+                  <div class="chart-head"><span>Performance</span><span class="chart-pill">Live</span></div>
+                  <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0" stop-color="#ff751f" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#ff751f" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <g class="chart-grid"><path d="M0 30h320M0 60h320M0 90h320"/></g>
+                    <path class="chart-area" d="M0 95 C30 88 45 70 70 72 S115 88 140 64 S185 30 210 44 S255 52 275 28 S305 18 320 14 V120 H0Z" fill="url(#areaFill)"/>
+                    <path class="chart-line" d="M0 95 C30 88 45 70 70 72 S115 88 140 64 S185 30 210 44 S255 52 275 28 S305 18 320 14"/>
+                    <path class="chart-line-2" d="M0 105 C40 100 60 92 90 94 S140 80 170 82 S230 70 260 66 S300 60 320 54"/>
+                  </svg>
+                </div>
+                <div class="mock-bars">
+                  <span style="--h:46%"></span><span style="--h:68%"></span><span style="--h:52%"></span><span style="--h:84%"></span><span style="--h:62%"></span><span style="--h:92%"></span><span style="--h:74%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-<span class="comment">// Ship software that actually works</span>
-<span class="fn">buildProduct</span>();</code></pre>
+          <div class="code-card float">
+            <pre><code><span class="kw">const</span> <span class="fn">ship</span> = <span class="kw">async</span> (idea) =&gt; {
+  <span class="kw">const</span> ux = <span class="kw">await</span> <span class="fn">design</span>(idea);
+  <span class="kw">return</span> <span class="fn">deploy</span>(<span class="fn">build</span>(ux, { ai: <span class="kw">true</span> }));
+};</code></pre>
           </div>
-          <div class="floating-chip chip-one" aria-hidden="true">
-            <span class="chip-icon">⚡</span>
-            <span><strong>Ship Faster</strong><small>Clean, scalable code</small></span>
+
+          <div class="chip chip-a float" style="--d:1.2s">
+            <span class="chip-icon"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+            <span><strong>Build passing</strong><small>Deployed to production</small></span>
           </div>
-          <div class="floating-chip chip-two" aria-hidden="true">
-            <span class="chip-icon chip-icon-blue">✦</span>
-            <span><strong>AI Ready</strong><small>Smart features that matter</small></span>
+          <div class="chip chip-b float" style="--d:2.2s">
+            <span class="chip-icon chip-icon-blue"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span><strong>AI ready</strong><small>Smart features that matter</small></span>
           </div>
         </div>
       </div>
-      <div class="hero-wave" aria-hidden="true"></div>
+
+      <!-- Tech marquee -->
+      <div class="tech-strip">
+        <p class="tech-label">Technologies we build with</p>
+        <div class="marquee" aria-label="Technologies: React, Next.js, Node.js, TypeScript, Python, Flutter, PostgreSQL, AWS, Docker, TensorFlow, Laravel, MongoDB">
+          <div class="marquee-track">
+            <span>React</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span><span>Python</span><span>Flutter</span><span>PostgreSQL</span><span>AWS</span><span>Docker</span><span>TensorFlow</span><span>Laravel</span><span>MongoDB</span>
+            <span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Python</span><span aria-hidden="true">Flutter</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Docker</span><span aria-hidden="true">TensorFlow</span><span aria-hidden="true">Laravel</span><span aria-hidden="true">MongoDB</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ========== SERVICES ========== -->
     <section class="section services" id="services">
-      <div class="container services-grid">
-        <div class="services-intro reveal">
-          <p class="eyebrow">Services</p>
-          <h2>Klobyte Labs Helps You <span>Build, Ship, and Scale</span></h2>
-          <p class="section-text">We’re a software company focused on turning ideas into working products — from custom web applications to AI-driven tools that solve real business problems.</p>
-          <a class="btn btn-blue" href="#contact">See All Services <span aria-hidden="true">↗</span></a>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we do</p>
+          <h2>End-to-end services to <span class="text-accent">build, ship and scale</span></h2>
+          <p class="lead">One partner from first sketch to production. We combine product thinking, design and engineering to turn ideas into software people love using.</p>
         </div>
 
-        <div class="service-cards">
+        <div class="services-grid">
           <article class="service-card reveal">
-            <div class="service-icon">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="38" rx="6"/><path d="M6 22h52M14 17h6M25 17h6"/></svg>
+            <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+            <h3>Web Application Development</h3>
+            <p>Custom web apps, dashboards and portals built on modern, scalable stacks and tailored to your workflow.</p>
+            <ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li></ul>
+          </article>
+
+          <article class="service-card reveal" data-delay="80">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+            <h3>Mobile App Development</h3>
+            <p>Cross-platform iOS and Android apps with native-quality performance and polished, intuitive UX.</p>
+            <ul class="tags"><li>Flutter</li><li>React Native</li></ul>
+          </article>
+
+          <article class="service-card reveal" data-delay="160">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 1 2.2A3.5 3.5 0 0 0 8 18h1a3 3 0 0 0 6 0h1a3.5 3.5 0 0 0 2-5.8A3 3 0 0 0 19 10a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4Z"/><path d="M12 2v20"/></svg></div>
+            <h3>AI &amp; Machine Learning</h3>
+            <p>Practical AI features — automation, intelligent search, predictions and LLM integrations — where they add real value.</p>
+            <ul class="tags"><li>Python</li><li>LLMs</li><li>TensorFlow</li></ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3Z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
+            <h3>Product Design &amp; UI/UX</h3>
+            <p>Research-led interfaces and design systems that are clean, accessible and genuinely enjoyable to use.</p>
+            <ul class="tags"><li>Figma</li><li>Prototyping</li></ul>
+          </article>
+
+          <article class="service-card reveal" data-delay="80">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19h11.5Z"/></svg></div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Secure cloud infrastructure, CI/CD pipelines and monitoring so you can release often and sleep well.</p>
+            <ul class="tags"><li>AWS</li><li>Docker</li><li>CI/CD</li></ul>
+          </article>
+
+          <article class="service-card reveal" data-delay="160">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Maintenance &amp; Support</h3>
+            <p>Ongoing improvements, performance tuning, security updates and dependable support after launch.</p>
+            <ul class="tags"><li>SLA</li><li>Monitoring</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STATS BAND ========== -->
+    <section class="stats-band" aria-label="Klobyte Labs in numbers">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat"><span class="stat-number"><span data-count="15">15</span>+</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-number"><span data-count="50">50</span>+</span><span class="stat-label">Happy clients</span></div>
+          <div class="stat"><span class="stat-number"><span data-count="6">6</span>+</span><span class="stat-label">Years combined experience</span></div>
+          <div class="stat"><span class="stat-number"><span data-count="24">24</span>h</span><span class="stat-label">Average response time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED WORK ========== -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <p class="eyebrow">Featured projects</p>
+            <h2>Software that <span class="text-accent">delivers real results</span></h2>
+          </div>
+          <p class="lead">A selection of products we’ve designed and engineered, from operational dashboards to AI-driven automation.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="project project-lg reveal">
+            <div class="project-visual pv-blue" aria-hidden="true">
+              <div class="pv-dash">
+                <div class="pv-dash-top"><span></span><span></span><span></span></div>
+                <div class="pv-dash-row">
+                  <div class="pv-tile"><i></i><b></b></div>
+                  <div class="pv-tile"><i></i><b></b></div>
+                  <div class="pv-tile pv-tile-o"><i></i><b></b></div>
+                </div>
+                <div class="pv-dash-chart">
+                  <span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:78%"></span><span style="--h:56%"></span><span style="--h:88%"></span><span style="--h:70%"></span><span style="--h:94%"></span><span style="--h:64%"></span><span style="--h:82%"></span>
+                </div>
+              </div>
             </div>
-            <div>
-              <h3>Web &amp; App Development</h3>
-              <p>We design and build custom web applications, dashboards, and portals tailored to your workflow, from concept to deployment.</p>
-              <a class="text-link" href="#contact">Read More <span aria-hidden="true">↗</span></a>
+            <div class="project-body">
+              <span class="project-cat">Web Application</span>
+              <h3>Business Operations Dashboard</h3>
+              <p>A centralized command center for tracking operations, sales and team performance in real time, replacing a patchwork of spreadsheets.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+              <a class="text-link" href="#contact">Discuss a similar project <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
           </article>
 
-          <article class="service-card reveal" data-delay="100">
-            <div class="service-icon">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="11"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7"/></svg>
+          <article class="project reveal" data-delay="100">
+            <div class="project-visual pv-orange" aria-hidden="true">
+              <div class="pv-phone">
+                <span class="pv-notch"></span>
+                <span class="pv-avatar"></span>
+                <span class="pv-line w70"></span>
+                <span class="pv-line w40"></span>
+                <span class="pv-card"></span>
+                <span class="pv-row"></span>
+                <span class="pv-row"></span>
+                <span class="pv-row"></span>
+              </div>
             </div>
-            <div>
-              <h3>AI &amp; Machine Learning Solutions</h3>
-              <p>We build AI-powered features and tools — from automation to intelligent data processing — that give your product an edge.</p>
-              <a class="text-link" href="#contact">Read More <span aria-hidden="true">↗</span></a>
+            <div class="project-body">
+              <span class="project-cat">Product Design</span>
+              <h3>Customer Self-Service Portal</h3>
+              <p>A self-service experience that lets customers manage accounts, requests and billing on any device.</p>
+              <ul class="tags"><li>UI/UX</li><li>Flutter</li></ul>
             </div>
           </article>
 
-          <article class="service-card reveal" data-delay="200">
-            <div class="service-icon">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 8 17v30l24 12 24-12V17L32 5Z"/><path d="M8 17l24 12 24-12M32 29v30"/></svg>
+          <article class="project reveal" data-delay="200">
+            <div class="project-visual pv-ink" aria-hidden="true">
+              <svg class="pv-graph" viewBox="0 0 240 150">
+                <g class="edges">
+                  <path d="M40 75 L110 35M40 75 L110 115M110 35 L190 55M110 115 L190 55M110 35 L110 115M190 55 L200 120M110 115 L200 120"/>
+                </g>
+                <g class="nodes">
+                  <circle cx="40" cy="75" r="11"/>
+                  <circle cx="110" cy="35" r="9"/>
+                  <circle cx="110" cy="115" r="9"/>
+                  <circle class="hot" cx="190" cy="55" r="13"/>
+                  <circle cx="200" cy="120" r="7"/>
+                </g>
+              </svg>
             </div>
-            <div>
-              <h3>Product Design &amp; UI/UX</h3>
-              <p>We design clean, usable interfaces that your users will actually enjoy, backed by a process built for real-world products.</p>
-              <a class="text-link" href="#contact">Read More <span aria-hidden="true">↗</span></a>
+            <div class="project-body">
+              <span class="project-cat">AI / ML</span>
+              <h3>Intelligent Automation Suite</h3>
+              <p>AI-driven workflows that classify documents, route tasks and cut hours of manual work every week.</p>
+              <ul class="tags"><li>Python</li><li>LLMs</li><li>AWS</li></ul>
             </div>
           </article>
         </div>
@@ -143,139 +304,133 @@
     <!-- ========== PROCESS ========== -->
     <section class="section process" id="process">
       <div class="container">
-        <div class="section-heading center reveal">
-          <p class="eyebrow">Our Process</p>
-          <h2>How We <span>Turn Ideas Into Software</span></h2>
-          <p>A clear, collaborative process that keeps you in the loop from day one.</p>
+        <div class="section-head center reveal">
+          <p class="eyebrow">How we work</p>
+          <h2>A clear process from <span class="text-accent">idea to launch</span></h2>
+          <p class="lead">Collaborative, transparent and built around short feedback loops, so you’re in the loop from day one.</p>
         </div>
-        <div class="process-grid">
-          <div class="process-step reveal">
-            <span class="step-number">01</span>
+
+        <ol class="process-grid">
+          <li class="step reveal">
+            <span class="step-num">01</span>
             <h3>Discover &amp; Plan</h3>
-            <p>We learn your goals, users, and constraints, then define a clear roadmap and scope.</p>
-          </div>
-          <div class="process-step reveal" data-delay="100">
-            <span class="step-number">02</span>
+            <p>We learn your goals, users and constraints, then define a clear roadmap, scope and timeline.</p>
+          </li>
+          <li class="step reveal" data-delay="100">
+            <span class="step-num">02</span>
             <h3>Design &amp; Prototype</h3>
-            <p>We craft intuitive interfaces and interactive prototypes you can test before code.</p>
-          </div>
-          <div class="process-step reveal" data-delay="200">
-            <span class="step-number">03</span>
+            <p>We craft intuitive interfaces and clickable prototypes you can test before a line of code.</p>
+          </li>
+          <li class="step reveal" data-delay="200">
+            <span class="step-num">03</span>
             <h3>Build &amp; Iterate</h3>
-            <p>We develop in sprints with regular demos, refining based on your feedback.</p>
-          </div>
-          <div class="process-step reveal" data-delay="300">
-            <span class="step-number">04</span>
-            <h3>Launch &amp; Support</h3>
-            <p>We deploy, monitor, and support your product so it keeps performing.</p>
-          </div>
-        </div>
+            <p>We develop in focused sprints with regular demos, refining continuously from your feedback.</p>
+          </li>
+          <li class="step reveal" data-delay="300">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; Grow</h3>
+            <p>We deploy, monitor and support your product, and keep improving it as you scale.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ========== WHY CHOOSE US ========== -->
+    <!-- ========== WHY US ========== -->
     <section class="section why" id="why">
-      <img class="why-particle why-particle-left" src="assets/img/decor-left-tall.png" alt="" aria-hidden="true" />
-      <img class="why-particle why-particle-right" src="assets/img/decor-right-tall.png" alt="" aria-hidden="true" />
       <div class="container why-grid">
         <div class="why-visual reveal">
-          <div class="why-image-wrap">
-            <img src="assets/img/why1.png" alt="Klobyte Labs team working on a product" loading="lazy" />
+          <div class="why-photo">
+            <img src="assets/img/home11-video.jpg" alt="The Klobyte Labs team collaborating around a table" loading="lazy" width="1300" height="773" />
           </div>
-          <img class="why-float float-a" src="assets/img/decor-why-1.png" alt="" aria-hidden="true" />
-          <img class="why-float float-b" src="assets/img/decor-why-2.png" alt="" aria-hidden="true" />
-          <img class="why-float float-c" src="assets/img/decor-why-3.png" alt="" aria-hidden="true" />
-          <img class="why-float float-d" src="assets/img/decor-why-4.png" alt="" aria-hidden="true" />
+          <div class="why-card why-card-a float">
+            <span class="why-card-num"><span data-count="6">6</span>+</span>
+            <span>Years building<br />software</span>
+          </div>
+          <div class="why-card why-card-b float" style="--d:1.5s">
+            <span class="chip-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <span><strong>Weekly demos</strong><small>No surprises, ever</small></span>
+          </div>
         </div>
 
-        <div class="why-copy reveal" data-delay="150">
-          <p class="eyebrow">Why Choose Us</p>
-          <h2>We Build With Care, <span>Not Just Code</span></h2>
-          <p class="section-text">At Klobyte Labs, we treat every project like our own product. We focus on writing maintainable code, designing thoughtful interfaces, and delivering software that’s built to last — not just to launch.</p>
-
-          <div class="feature">
-            <span class="feature-icon">✦</span>
-            <div><h3>Modern Technology</h3><p>We use current frameworks and tools to build fast, secure, and scalable software.</p></div>
-          </div>
-          <div class="feature">
-            <span class="feature-icon feature-icon-blue">◈</span>
-            <div><h3>Practical AI Integration</h3><p>We bring AI/ML capabilities into your product only where they add real value.</p></div>
-          </div>
-          <div class="feature">
-            <span class="feature-icon">⚡</span>
-            <div><h3>Transparent Communication</h3><p>Regular demos, clear timelines, and no surprises along the way.</p></div>
+        <div class="why-copy">
+          <div class="reveal">
+            <p class="eyebrow">Why Klobyte Labs</p>
+            <h2>We build with care, <span class="text-accent">not just code</span></h2>
+            <p class="lead">We treat every project like our own product: maintainable code, thoughtful interfaces and software that’s built to last, not just to launch.</p>
           </div>
 
-          <a class="btn btn-blue" href="#contact">Get Service <span aria-hidden="true">↗</span></a>
+          <div class="features">
+            <div class="feature reveal">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+              <div><h3>Modern, scalable technology</h3><p>Current frameworks and proven architecture for fast, secure software.</p></div>
+            </div>
+            <div class="feature reveal" data-delay="80">
+              <span class="feature-icon feature-icon-o"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+              <div><h3>Practical AI integration</h3><p>We add AI/ML capabilities only where they create measurable value.</p></div>
+            </div>
+            <div class="feature reveal" data-delay="160">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <div><h3>Transparent partnership</h3><p>Clear timelines, shared boards and direct access to the people building your product.</p></div>
+            </div>
+          </div>
+
+          <a class="btn btn-blue reveal" href="#contact">Talk to our team
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ========== EXPERTISE / STATS ========== -->
-    <section class="expertise">
-      <div class="container expertise-grid">
-        <div class="expertise-copy reveal">
-          <p class="eyebrow eyebrow-light">Expertise</p>
-          <h2>What Sets Klobyte Labs Apart</h2>
-          <p>We combine technical depth with product thinking — building software that’s not just functional, but genuinely well-designed.</p>
+    <!-- ========== TESTIMONIALS ========== -->
+    <!-- NOTE: Replace these placeholder testimonials with real, approved client quotes before going live. -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Client stories</p>
+          <h2>Trusted by teams who <span class="text-accent">care about quality</span></h2>
+        </div>
 
-          <div class="progress-list">
-            <div class="progress-item">
-              <div class="progress-head"><span>Custom Software Development</span><span>90%</span></div>
-              <div class="progress-track"><span data-progress="90"></span></div>
-            </div>
-            <div class="progress-item">
-              <div class="progress-head"><span>UI/UX Design</span><span>80%</span></div>
-              <div class="progress-track"><span data-progress="80"></span></div>
-            </div>
-            <div class="progress-item">
-              <div class="progress-head"><span>AI/ML Integration</span><span>60%</span></div>
-              <div class="progress-track"><span data-progress="60"></span></div>
-            </div>
+        <div class="carousel reveal" data-delay="100">
+          <div class="testimonial-track" id="testimonialTrack">
+            <figure class="testimonial">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Klobyte Labs turned a messy set of spreadsheets into a dashboard our whole team actually uses. Communication was clear from day one and they delivered ahead of schedule.”</blockquote>
+              <figcaption class="client">
+                <img src="assets/img/testi1.jpg" alt="" width="105" height="105" loading="lazy" />
+                <span><strong>Client Name</strong><small>Operations Lead, Company</small></span>
+              </figcaption>
+            </figure>
+            <figure class="testimonial">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Their AI integration cut our manual document processing dramatically. They were pragmatic about where AI made sense and where it didn’t.”</blockquote>
+              <figcaption class="client">
+                <img src="assets/img/testi2.jpg" alt="" width="105" height="105" loading="lazy" />
+                <span><strong>Client Name</strong><small>CTO, Company</small></span>
+              </figcaption>
+            </figure>
+            <figure class="testimonial">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“The design work was outstanding. Our customer portal went from our biggest source of complaints to something customers compliment.”</blockquote>
+              <figcaption class="client">
+                <span class="avatar-initials" aria-hidden="true">CN</span>
+                <span><strong>Client Name</strong><small>Product Manager, Company</small></span>
+              </figcaption>
+            </figure>
+            <figure class="testimonial">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“A reliable long-term partner. Weekly demos, honest estimates and code that our in-house team finds easy to maintain.”</blockquote>
+              <figcaption class="client">
+                <span class="avatar-initials avatar-o" aria-hidden="true">CN</span>
+                <span><strong>Client Name</strong><small>Founder, Company</small></span>
+              </figcaption>
+            </figure>
           </div>
 
-          <a class="btn btn-ghost" href="#contact">Learn More <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="expertise-visual reveal" data-delay="150">
-          <img class="expertise-main" src="assets/img/gb-1.png" alt="Klobyte Labs product preview" loading="lazy" />
-          <img class="expertise-float ex-a" src="assets/img/decor-expertise-1.png" alt="" aria-hidden="true" />
-          <img class="expertise-float ex-b" src="assets/img/decor-expertise-2.png" alt="" aria-hidden="true" />
-          <img class="expertise-float ex-c" src="assets/img/decor-expertise-3.png" alt="" aria-hidden="true" />
-          <img class="expertise-float ex-d" src="assets/img/decor-expertise-4.png" alt="" aria-hidden="true" />
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="stats-row reveal">
-          <div class="stat"><span class="stat-number" data-count="15">15</span><span class="stat-label">Projects Delivered</span></div>
-          <div class="stat"><span class="stat-number" data-count="50">50</span><span class="stat-label">Happy Clients</span></div>
-          <div class="stat"><span class="stat-number" data-count="6">6</span><span class="stat-label">Years Combined Experience</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== OUR WORK ========== -->
-    <section class="section work" id="work">
-      <div class="container">
-        <div class="section-heading center reveal">
-          <p class="eyebrow">Our Work</p>
-          <h2>We’ve Helped Businesses Build <span>Software That Delivers Results</span></h2>
-        </div>
-
-        <div class="work-grid">
-          <article class="work-card reveal">
-            <div class="work-image"><img src="assets/img/home11-video.jpg" alt="Business dashboard project" loading="lazy" /></div>
-            <div class="work-meta"><span>Web Application</span><h3>Business Operations Dashboard</h3><p>A centralized dashboard for tracking operations, sales, and team performance.</p></div>
-          </article>
-          <article class="work-card reveal" data-delay="100">
-            <div class="work-image"><img src="assets/img/why1.png" alt="Team collaborating on a product" loading="lazy" /></div>
-            <div class="work-meta"><span>Product Design</span><h3>Customer Portal Experience</h3><p>A self-service portal that lets customers manage accounts and requests.</p></div>
-          </article>
-          <article class="work-card reveal" data-delay="200">
-            <div class="work-image"><img src="assets/img/gb-1.png" alt="AI powered software preview" loading="lazy" /></div>
-            <div class="work-meta"><span>AI / ML</span><h3>Intelligent Automation Suite</h3><p>AI-driven automation that reduces manual work and speeds up decisions.</p></div>
-          </article>
+          <div class="carousel-controls">
+            <button type="button" id="testiPrev" aria-label="Previous testimonial"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button type="button" id="testiNext" aria-label="Next testimonial"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
@@ -285,104 +440,125 @@
       <div class="container faq-grid">
         <div class="faq-intro reveal">
           <p class="eyebrow">FAQ</p>
-          <h2>Frequently Asked <span>Questions</span></h2>
-          <p class="section-text">Everything you need to know before starting a project with us.</p>
-          <a class="btn btn-blue" href="#contact">Ask Us Anything <span aria-hidden="true">↗</span></a>
+          <h2>Questions? <span class="text-accent">We’ve got answers.</span></h2>
+          <p class="lead">Everything you need to know before starting a project with us. Can’t find what you’re looking for?</p>
+          <a class="btn btn-blue" href="#contact">Ask us anything
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
-        <div class="faq-list reveal" data-delay="150">
-          <details class="faq-item">
+        <div class="faq-list reveal" data-delay="120">
+          <details class="faq-item" open>
             <summary>How long does a typical project take?</summary>
-            <p>Most projects take 4–12 weeks depending on scope. We’ll give you a clear timeline after discovery.</p>
+            <div class="faq-body"><p>Most projects take 4–12 weeks depending on scope. After a short discovery phase we’ll give you a clear, realistic timeline.</p></div>
           </details>
           <details class="faq-item">
             <summary>Do you work with existing codebases?</summary>
-            <p>Yes. We can extend, refactor, or integrate with your existing systems and APIs.</p>
+            <div class="faq-body"><p>Yes. We regularly extend, refactor or integrate with existing systems and APIs, and we start with a code review so there are no surprises.</p></div>
           </details>
           <details class="faq-item">
             <summary>How do you price projects?</summary>
-            <p>We offer fixed-scope quotes or sprint-based billing. We’ll recommend the best fit for your needs.</p>
+            <div class="faq-body"><p>We offer fixed-scope quotes or sprint-based billing, and we’ll recommend whichever fits your goals and budget best.</p></div>
           </details>
           <details class="faq-item">
             <summary>Do you provide post-launch support?</summary>
-            <p>Yes — maintenance, monitoring, and feature iterations are available after launch.</p>
+            <div class="faq-body"><p>Absolutely — maintenance, monitoring, security updates and feature iterations are all available after launch.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Who owns the code and intellectual property?</summary>
+            <div class="faq-body"><p>You do. Once the project is paid for, all source code, designs and related IP are transferred to you.</p></div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ========== CONTACT ========== -->
+    <!-- ========== CONTACT / CTA ========== -->
     <section class="section contact" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <p class="eyebrow eyebrow-light">Contact</p>
-          <h2>Let’s Build Something <span>Great Together</span></h2>
-          <p>Have an idea or a problem to solve? Tell us about it and we’ll get back within 24 hours.</p>
-          <ul class="contact-list">
-            <li><span aria-hidden="true">📍</span><span>Kalanki, Kathmandu 44600<br />Bagmati Province, Nepal</span></li>
-            <li><span aria-hidden="true">📞</span><a href="tel:9868909025">9868909025</a></li>
-            <li><span aria-hidden="true">✉️</span><a href="mailto:support@klobytelabs.com">support@klobytelabs.com</a></li>
-          </ul>
-          <div class="socials">
-            <a href="#" aria-label="f Facebook">f</a>
-            <a href="#" aria-label="G Google">G</a>
-            <a href="#" aria-label="𝕏 Twitter">𝕏</a>
-            <a href="#" aria-label="◎ Instagram">◎</a>
-            <a href="#" aria-label="P Pinterest">P</a>
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <div class="cta-copy">
+            <p class="eyebrow eyebrow-light">Let’s talk</p>
+            <h2>Have an idea? Let’s build something <span class="text-gradient">great together.</span></h2>
+            <p>Tell us about your project and we’ll get back to you within 24 hours with next steps.</p>
+            <div class="cta-actions">
+              <a class="btn btn-orange btn-lg" href="mailto:support@klobytelabs.com">Email us
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-glass btn-lg" href="tel:9868909025">Call 9868909025</a>
+            </div>
           </div>
+          <ul class="contact-cards">
+            <li>
+              <span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><small>Visit us</small>Kalanki, Kathmandu 44600<br />Bagmati Province, Nepal</span>
+            </li>
+            <li>
+              <span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+              <span><small>Call us</small><a href="tel:9868909025">9868909025</a></span>
+            </li>
+            <li>
+              <span class="cc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <span><small>Email us</small><a href="mailto:support@klobytelabs.com">support@klobytelabs.com</a></span>
+            </li>
+          </ul>
         </div>
-
-
       </div>
     </section>
   </main>
 
   <!-- ========== FOOTER ========== -->
-  <footer>
-    <div class="footer-main">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#home"><img src="assets/img/logo-transparent.png" alt="Klobyte Labs" /></a>
-          <p class="footer-tagline">Custom software and AI/ML solutions built with care.</p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Menu</h3>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#work">Work</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Resources</h3>
-          <ul>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#home">About</a></li>
-            <li><a href="#contact">Privacy Policy</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Follow us</h3>
-          <div class="socials">
-            <a href="#" aria-label="f Facebook">f</a>
-            <a href="#" aria-label="G Google">G</a>
-            <a href="#" aria-label="𝕏 Twitter">𝕏</a>
-            <a href="#" aria-label="◎ Instagram">◎</a>
-            <a href="#" aria-label="P Pinterest">P</a>
-          </div>
-          <p class="copyright">© 2025 <a href="#home">Klobyte Labs</a>. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#home" aria-label="Klobyte Labs home"><img src="assets/img/logo-transparent.png" alt="Klobyte Labs" width="1160" height="290" loading="lazy" /></a>
+        <p>Custom software, web &amp; mobile apps, and AI/ML solutions — designed and engineered with care in Kathmandu, Nepal.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
         </div>
       </div>
+
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Mobile Apps</a></li>
+          <li><a href="#services">AI &amp; Machine Learning</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Get in touch</h3>
+        <ul class="footer-contact">
+          <li><a href="mailto:support@klobytelabs.com">support@klobytelabs.com</a></li>
+          <li><a href="tel:9868909025">9868909025</a></li>
+          <li>Kalanki, Kathmandu, Nepal</li>
+        </ul>
+        <a class="btn btn-orange btn-small" href="#contact">Start a Project</a>
+      </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container"><p>Built with care by Klobyte Labs.</p></div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2025</span> Klobyte Labs. All rights reserved.</p>
+      <p><a href="#contact">Privacy Policy</a><span aria-hidden="true">·</span><a href="#contact">Terms</a></p>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
 </body>
 </html>
